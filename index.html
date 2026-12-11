@@ -713,7 +713,7 @@
     <!-- ================= HALAMAN AWAL ================= -->
     <section class="landing-card" id="landingView" aria-label="Halaman Informasi Formulir">
       <div class="landing-logo-wrap">
-        <img src="./logo-uinsw.png" alt="Logo Universitas Islam Negeri Syekh Wasil Kediri" />
+        <img src="./logo-uinsw.png" alt="Logo Universitas Islam Negeri Syekh Wasil Kediri" onerror="this.style.display='none'" />
       </div>
 
       <div class="instansi-lppm">Lembaga Penelitian dan Pengabdian Masyarakat</div>
@@ -756,7 +756,7 @@
       <header class="kop-card">
         <div class="kop-top">
           <div class="kop-logo-box">
-            <img src="./logo-uinsw.png" alt="Logo UIN Syekh Wasil Kediri" />
+            <img src="./logo-uinsw.png" alt="Logo UIN Syekh Wasil Kediri" onerror="this.style.display='none'" />
           </div>
           <div class="kop-instansi">
             <div class="lppm-txt">Lembaga Penelitian dan Pengabdian Masyarakat</div>
@@ -982,8 +982,8 @@
     <section class="result-card" id="resultView" aria-label="Ringkasan Jawaban">
       <div class="result-header">
         <div class="check-badge">✓</div>
-        <h2>Data Monev Siap / Tercatat</h2>
-        <p>Berikut ringkasan isian Monitoring - Evaluasi Litapdimas Tahun 2026.</p>
+        <h2 id="resultTitle">Laporan Berhasil Dikirim ke Google Sheets</h2>
+        <p id="resultDesc">Data Monitoring - Evaluasi Litapdimas Tahun 2026 telah dikirim ke spreadsheet LPPM.</p>
       </div>
       <div class="summary-box" id="summaryBox"></div>
       <div class="result-actions">
@@ -1073,7 +1073,12 @@
       }
     });
 
-    form.addEventListener('submit', (e) => {
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx7EzxkHilSWEShVsaHSxOh_an4Z6uMhiAV7D6mZtxlVQczoKbyz0hpNHi4dzBYsudVqg/exec";
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultDesc = document.getElementById('resultDesc');
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       let firstInvalid = null;
       const payload = {
@@ -1099,6 +1104,38 @@
 
       lastPayload = payload;
       renderSummary(payload);
+
+      submitBtn.disabled = true;
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.textContent = 'Mengirim ke Google Sheets...';
+
+      let sentToSheets = false;
+      let errMsg = '';
+
+      try {
+        // Kirim sebagai text/plain agar tidak memicu CORS preflight yang sering ditolak GAS
+        await fetch(GAS_WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        sentToSheets = true;
+      } catch (err) {
+        errMsg = err && err.message ? err.message : 'Kesalahan jaringan';
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+
+      if (sentToSheets) {
+        resultTitle.textContent = 'Laporan Berhasil Dikirim ke Google Sheets';
+        resultDesc.textContent = 'Data Monitoring - Evaluasi Litapdimas Tahun 2026 telah dikirim ke Google Sheets. Anda juga dapat mengunduh atau menyalin ringkasan di bawah.';
+      } else {
+        resultTitle.textContent = 'Gagal Mengirim Otomatis ke Google Sheets';
+        resultDesc.textContent = 'Terjadi kendala koneksi (' + errMsg + '). Ringkasan tetap ditampilkan di bawah—silakan unduh JSON atau salin ringkasan sebagai cadangan.';
+      }
+
       formView.style.display = 'none';
       resultView.style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
