@@ -146,6 +146,53 @@ textarea.inp{min-height:130px;resize:vertical}
   .btn{padding:14px 22px}
   .nav .btn{flex:1}
 }
+
+/* ---------- ADMIN ---------- */
+.noselect{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ad-wrap{max-width:1000px;margin:0 auto}
+#adminScreen.on{max-width:1000px;margin-left:auto;margin-right:auto}
+.ad-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding:16px 20px;border-radius:30px;background:var(--card);box-shadow:var(--clay)}
+.ad-top h2{margin:0;font-size:1.2rem;font-weight:900;color:var(--g3)}
+.ad-top p{margin:0;font-size:.82rem;color:var(--muted)}
+.ad-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn.sm{padding:10px 18px;font-size:.88rem}
+.login{max-width:420px;margin:30px auto 0;text-align:center}
+.login .inp{text-align:center;margin:14px 0 16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border-radius:26px;box-shadow:var(--clay-sm);padding:16px 14px;text-align:center}
+.stat b{display:block;font-size:1.9rem;line-height:1.1;font-weight:900;color:var(--g2)}
+.stat span{font-size:.78rem;font-weight:800;color:var(--muted)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.chart{background:var(--card);border-radius:28px;box-shadow:var(--clay-sm);padding:18px}
+.chart h3{margin:0 0 12px;font-size:.95rem;font-weight:900;color:var(--g3)}
+.brow{margin:0 0 11px}
+.brow div{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;font-weight:800;margin-bottom:4px}
+.brow div span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btrack{height:14px;border-radius:99px;background:var(--bg);box-shadow:var(--clay-in);padding:2px}
+.btrack i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--g1),var(--gold2));min-width:4px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tools .inp{flex:1;min-width:200px;margin:0}
+.tbl-wrap{overflow-x:auto;border-radius:24px;box-shadow:var(--clay-in);background:var(--bg);padding:6px}
+table.tbl{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:.85rem;min-width:640px}
+.tbl th{position:sticky;top:0;text-align:left;font-weight:900;color:#fff;background:linear-gradient(145deg,var(--g1),var(--g3));padding:10px 12px;white-space:nowrap}
+.tbl th:first-child{border-radius:14px 0 0 14px}.tbl th:last-child{border-radius:0 14px 14px 0}
+.tbl td{background:var(--card);padding:10px 12px;vertical-align:top;font-weight:700}
+.tbl td:first-child{border-radius:14px 0 0 14px}.tbl td:last-child{border-radius:0 14px 14px 0}
+.tbl tr.row{cursor:pointer}
+.tbl tr.row:hover td{background:#fffbe0}
+.tbl .clip{max-width:240px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:900;font-size:.76rem;color:#4d3c00;background:linear-gradient(145deg,var(--gold2),var(--gold))}
+.empty{text-align:center;padding:26px;color:var(--muted);font-weight:800}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(5,60,43,.45);padding:12px}
+.modal.on{display:flex}
+.modal .sheet{width:100%;max-width:680px;max-height:90vh;overflow:auto;background:var(--card);border-radius:30px;box-shadow:var(--clay);padding:22px}
+.modal h3{margin:0 0 4px;color:var(--g3);font-weight:900}
+.qa{margin:12px 0;padding:12px 14px;border-radius:18px;background:var(--bg);box-shadow:var(--clay-in)}
+.qa small{display:block;color:var(--muted);font-weight:800;font-size:.78rem}
+.qa b{font-weight:800;word-break:break-word;white-space:pre-wrap}
+@media (min-width:640px){.modal{align-items:center}}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -219,6 +266,53 @@ textarea.inp{min-height:130px;resize:vertical}
     </div>
     <div class="foot">© 2026 LPPM UIN Syekh Wasil Kediri</div>
   </section>
+
+  <!-- ===== PANEL ADMIN ===== -->
+  <section id="adminScreen" class="screen">
+    <div class="ad-top">
+      <div><h2>🔐 Panel Admin</h2><p>Monitoring - Evaluasi Litapdimas 2026</p></div>
+      <div class="ad-actions">
+        <button class="btn soft sm" id="adRefresh" type="button" style="display:none">⟳ Muat ulang</button>
+        <button class="btn soft sm" id="adLogout" type="button" style="display:none">Keluar</button>
+        <button class="btn gold sm" id="adClose" type="button">✕ Tutup</button>
+      </div>
+    </div>
+    <div id="adMsg" class="msg" role="alert"></div>
+
+    <div id="adLogin" class="card login">
+      <div style="font-size:2.6rem">🔑</div>
+      <h2 style="margin:6px 0 2px;color:var(--g3);font-weight:900">Masuk Admin</h2>
+      <p class="lead" style="margin-bottom:0">Masukkan password untuk melihat dan mengunduh data isian.</p>
+      <input class="inp" id="adPass" type="password" placeholder="Password admin" autocomplete="current-password">
+      <button class="btn" id="adGo" type="button">Masuk</button>
+    </div>
+
+    <div id="adDash" class="hidden">
+      <div class="stats" id="adStats"></div>
+      <div class="charts">
+        <div class="chart"><h3>Sebaran Klaster</h3><div id="chKlaster"></div></div>
+        <div>
+          <div class="chart" style="margin-bottom:18px"><h3>Capaian Kemajuan</h3><div id="chProgres"></div></div>
+          <div class="chart"><h3>Potensi Luaran Publikasi</h3><div id="chLuaran"></div></div>
+        </div>
+      </div>
+      <div class="card" style="padding:20px">
+        <div class="tools">
+          <input class="inp" id="adSearch" type="search" placeholder="Cari nama, judul, atau klaster...">
+          <button class="btn sm" id="dlXlsx" type="button">⬇ Unduh XLSX</button>
+          <button class="btn gold sm" id="dlPdf" type="button">⬇ Unduh PDF</button>
+        </div>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>No</th><th>Waktu</th><th>Ketua Tim</th><th>Judul</th><th>Klaster</th><th>Progres</th></tr></thead><tbody id="adBody"></tbody></table></div>
+        <p class="foot" id="adCount" style="margin:12px 0 0"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="adModal"><div class="sheet">
+    <h3 id="mdTitle">Detail</h3><p class="hint" id="mdSub"></p>
+    <div id="mdBody"></div>
+    <div style="text-align:center;margin-top:14px"><button class="btn soft sm" id="mdClose" type="button">Tutup</button></div>
+  </div></div>
 </div>
 
 <script>
@@ -407,6 +501,208 @@ $('#nextBtn').onclick = () => {
 $('#againBtn').onclick = () => { state.data = {}; state.step = 0; show('intro'); };
 document.querySelectorAll('#introLogo').forEach(i => i.src = CONFIG.LOGO_SRC);
 document.querySelectorAll('.kop-logo img').forEach(i => i.src = CONFIG.LOGO_SRC);
+
+/* ============ ADMIN ============ */
+const LIBS = {
+  xlsx:'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+  jspdf:'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+  atable:'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'
+};
+const libCache = {};
+function loadLib(url){
+  return libCache[url] || (libCache[url] = new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = url; s.onload = ok;
+    s.onerror = () => { delete libCache[url]; no(new Error('Gagal memuat pustaka unduhan. Periksa koneksi internet.')); };
+    document.head.appendChild(s);
+  }));
+}
+function api(action, args){
+  if(CONFIG.MODE==='gas'){
+    return new Promise((res, rej) => {
+      const r = google.script.run.withSuccessHandler(res)
+        .withFailureHandler(e => rej(new Error((e && e.message) || 'Gagal terhubung ke server.')));
+      r[action].apply(r, args);
+    });
+  }
+  if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(CONFIG.API_URL)){
+    return Promise.reject(new Error('URL Web App Apps Script belum diatur pada index.html (CONFIG.API_URL).'));
+  }
+  return fetch(CONFIG.API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action, args})}).then(r => r.json());
+}
+const AD = { token:null, keys:[], headers:[], rows:[], view:[], prev:'intro' };
+try{ AD.token = sessionStorage.getItem('adtk') || null; }catch(e){}
+const col = k => AD.keys.indexOf(k);
+const adMsg = t => { const m = $('#adMsg'); m.textContent = t ? '⚠️ ' + t : ''; m.classList.toggle('on', !!t); };
+
+/* 5x ketuk logo */
+let taps = 0, tapTimer = null;
+function logoTap(){
+  taps++; clearTimeout(tapTimer); tapTimer = setTimeout(() => taps = 0, 2000);
+  if(taps >= 5){ taps = 0; openAdmin(); }
+}
+document.querySelectorAll('.medal, .kop-logo').forEach(el => { el.classList.add('noselect'); el.addEventListener('click', logoTap); });
+
+function openAdmin(){
+  const cur = document.querySelector('.screen.on');
+  if(cur && cur.id!=='adminScreen') AD.prev = cur.id;
+  show('adminScreen'); adMsg('');
+  if(AD.token) loadAdmin(); else showLogin();
+}
+function showLogin(){
+  AD.token = null; try{ sessionStorage.removeItem('adtk'); }catch(e){}
+  $('#adLogin').classList.remove('hidden'); $('#adDash').classList.add('hidden');
+  $('#adLogout').style.display = 'none'; $('#adRefresh').style.display = 'none';
+  $('#adPass').value = '';
+}
+$('#adClose').onclick = () => show(AD.prev || 'intro');
+$('#adPass').addEventListener('keydown', e => { if(e.key==='Enter') $('#adGo').click(); });
+$('#adGo').onclick = async () => {
+  const pw = $('#adPass').value; if(!pw) return adMsg('Password wajib diisi.');
+  const b = $('#adGo'); b.disabled = true; b.textContent = 'Memeriksa…'; adMsg('');
+  try{
+    const r = await api('adminLogin', [pw]);
+    if(!r || !r.ok) throw new Error((r && r.message) || 'Gagal masuk.');
+    AD.token = r.token; try{ sessionStorage.setItem('adtk', r.token); }catch(e){}
+    await loadAdmin();
+  }catch(e){ adMsg(e.message); }
+  finally{ b.disabled = false; b.textContent = 'Masuk'; $('#adPass').value = ''; }
+};
+$('#adLogout').onclick = async () => { const t = AD.token; showLogin(); try{ await api('adminLogout', [t]); }catch(e){} };
+$('#adRefresh').onclick = () => loadAdmin();
+async function loadAdmin(){
+  adMsg('');
+  try{
+    const r = await api('adminData', [AD.token]);
+    if(!r || !r.ok){ showLogin(); throw new Error((r && r.message) || 'Gagal memuat data.'); }
+    AD.keys = r.keys; AD.headers = r.headers; AD.rows = r.rows.slice().reverse();
+    $('#adLogin').classList.add('hidden'); $('#adDash').classList.remove('hidden');
+    $('#adLogout').style.display = ''; $('#adRefresh').style.display = '';
+    renderDash();
+  }catch(e){ adMsg(e.message); }
+}
+
+/* Dashboard */
+function bars(el, entries){
+  const max = Math.max(1, ...entries.map(e => e[1]));
+  el.innerHTML = entries.length ? entries.map(([l, n]) =>
+    `<div class="brow"><div><span title="${esc(l)}">${esc(l)}</span><span>${n}</span></div><div class="btrack"><i style="width:${n/max*100}%"></i></div></div>`).join('')
+    : '<div class="empty">Belum ada data</div>';
+}
+function tally(key, split){
+  const c = col(key), m = {};
+  AD.rows.forEach(r => (split ? String(r[c]).split(', ') : [r[c]]).forEach(v => { if(v) m[v] = (m[v]||0) + 1; }));
+  return m;
+}
+function renderDash(){
+  const n = AD.rows.length, pc = col('progres');
+  const prog = n ? Math.round(AD.rows.reduce((a, r) => a + (parseInt(r[pc], 10)||0), 0) / n) : 0;
+  const pct = (key, val) => n ? Math.round(AD.rows.filter(r => r[col(key)]===val).length / n * 100) : 0;
+  $('#adStats').innerHTML = [
+    [n, 'Total Responden'], [prog + '%', 'Rata-rata Capaian'],
+    [pct('sesuai_proposal','Iya') + '%', 'Sesuai Proposal & RAB'],
+    [AD.rows.filter(r => r[col('keluhan')]==='Ada').length, 'Ada Keluhan Lokasi']
+  ].map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const kl = Object.entries(tally('klaster')).sort((a,b) => b[1]-a[1]).map(([k,v]) => [k.replace('Pengabdian kepada Masyarakat','Pengabdian').replace('Pengabdian Masyarakat','Pengabdian'), v]);
+  bars($('#chKlaster'), kl);
+  const pr = tally('progres'); bars($('#chProgres'), ['25%','50%','75%','100%'].map(k => [k, pr[k]||0]));
+  bars($('#chLuaran'), Object.entries(tally('luaran', true)).sort((a,b) => b[1]-a[1]));
+  $('#dlXlsx').textContent = '⬇ Unduh XLSX (' + n + ')'; $('#dlPdf').textContent = '⬇ Unduh PDF (' + n + ')';
+  filterTable();
+}
+function filterTable(){
+  const q = $('#adSearch').value.trim().toLowerCase();
+  const c = ['nama','judul','klaster'].map(col);
+  AD.view = AD.rows.filter(r => !q || c.some(i => String(r[i]).toLowerCase().includes(q)));
+  $('#adBody').innerHTML = AD.view.length ? AD.view.map((r, i) =>
+    `<tr class="row" data-i="${i}"><td>${AD.rows.length - AD.rows.indexOf(r)}</td><td style="white-space:nowrap">${esc(r[0])}</td><td>${esc(r[col('nama')])}</td><td><div class="clip">${esc(r[col('judul')])}</div></td><td><div class="clip">${esc(r[col('klaster')])}</div></td><td><span class="badge">${esc(r[col('progres')])}</span></td></tr>`).join('')
+    : '<tr><td colspan="6" class="empty">Tidak ada data.</td></tr>';
+  $('#adCount').textContent = 'Menampilkan ' + AD.view.length + ' dari ' + AD.rows.length + ' data. Klik baris untuk melihat detail.';
+}
+$('#adSearch').addEventListener('input', filterTable);
+$('#adBody').addEventListener('click', e => {
+  const tr = e.target.closest('tr.row'); if(!tr) return;
+  const r = AD.view[+tr.dataset.i];
+  $('#mdTitle').textContent = r[col('nama')]; $('#mdSub').textContent = 'Dikirim ' + r[0];
+  $('#mdBody').innerHTML = AD.headers.slice(2).map((h, i) => `<div class="qa"><small>${esc(h)}</small><b>${esc(r[i+2])}</b></div>`).join('');
+  $('#adModal').classList.add('on');
+});
+$('#mdClose').onclick = () => $('#adModal').classList.remove('on');
+$('#adModal').addEventListener('click', e => { if(e.target.id==='adModal') $('#adModal').classList.remove('on'); });
+
+/* Unduhan */
+const stamp = () => { const d = new Date(), p = n => String(n).padStart(2,'0'); return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`; };
+async function withBusy(btn, fn){
+  const old = btn.textContent; btn.disabled = true; btn.textContent = 'Menyiapkan…'; adMsg('');
+  try{ await fn(); }catch(e){ adMsg(e.message || 'Gagal membuat file.'); }
+  finally{ btn.disabled = false; btn.textContent = old; }
+}
+$('#dlXlsx').onclick = e => withBusy(e.currentTarget, async () => {
+  if(!AD.rows.length) throw new Error('Belum ada data untuk diunduh.');
+  await loadLib(LIBS.xlsx);
+  const rows = AD.rows.slice().reverse(); // urut dari terlama
+  const ws = XLSX.utils.aoa_to_sheet([AD.headers].concat(rows));
+  ws['!cols'] = AD.headers.map((h, i) => ({wch: i===0 ? 20 : (i===2 ? 50 : Math.min(40, Math.max(14, Math.round(h.length/2.5))))}));
+  ws['!freeze'] = {xSplit:0, ySplit:1};
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Respons');
+  XLSX.writeFile(wb, `Data-Monitoring-Evaluasi-Litapdimas-2026_${stamp()}.xlsx`);
+});
+function logoData(){
+  return new Promise(res => {
+    const im = document.querySelector('.medal img, .kop-logo img');
+    if(!im || !im.complete || !im.naturalWidth) return res(null);
+    try{
+      const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0);
+      res({url:c.toDataURL('image/jpeg',.9), w:c.width, h:c.height});
+    }catch(e){ res(null); }
+  });
+}
+$('#dlPdf').onclick = e => withBusy(e.currentTarget, async () => {
+  if(!AD.rows.length) throw new Error('Belum ada data untuk diunduh.');
+  await loadLib(LIBS.jspdf); await loadLib(LIBS.atable);
+  const logo = await logoData();
+  const doc = new window.jspdf.jsPDF({unit:'mm', format:'a4'});
+  const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 14;
+  const GREEN = [8,128,92], GOLD = [214,174,8];
+  let x = M;
+  if(logo){ doc.addImage(logo.url, 'JPEG', M, 10, 24, 24); x = M + 29; }
+  doc.setTextColor(5,90,64); doc.setFont('helvetica','bold'); doc.setFontSize(13);
+  doc.text('Lembaga Penelitian dan Pengabdian Masyarakat', x, 17);
+  doc.setFontSize(11); doc.setTextColor(8,128,92);
+  doc.text('Universitas Islam Negeri (UIN) Syekh Wasil Kediri', x, 23);
+  doc.setFontSize(10); doc.setTextColor(60,60,60); doc.setFont('helvetica','normal');
+  doc.text('Rekap Monitoring - Evaluasi Penelitian dan Pengabdian (Litapdimas) Tahun 2026', x, 29);
+  doc.setDrawColor(...GOLD); doc.setLineWidth(.9); doc.line(M, 37, W-M, 37);
+  doc.setFontSize(9); doc.text(`Dicetak: ${new Date().toLocaleString('id-ID')}   |   Jumlah responden: ${AD.rows.length}`, M, 43);
+
+  // ringkasan klaster
+  const kl = Object.entries(tally('klaster')).sort((a,b) => b[1]-a[1]);
+  doc.autoTable({startY:47, head:[['Klaster','Jumlah']], body:kl.map(([k,v]) => [k, String(v)]),
+    styles:{fontSize:8.5, cellPadding:2}, headStyles:{fillColor:GREEN}, columnStyles:{1:{cellWidth:20, halign:'center'}}, margin:{left:M,right:M}});
+  let y = doc.lastAutoTable.finalY + 8;
+
+  const rows = AD.rows.slice().reverse();
+  rows.forEach((r, i) => {
+    if(y > H - 50){ doc.addPage(); y = 16; }
+    doc.autoTable({
+      startY:y, margin:{left:M,right:M},
+      head:[[{content:`${i+1}. ${r[col('nama')]}   (${r[0]})`, colSpan:2, styles:{halign:'left'}}]],
+      body: AD.headers.slice(2).map((h, k) => [h, r[k+2]]),
+      styles:{fontSize:8, cellPadding:1.8, overflow:'linebreak', valign:'top'},
+      headStyles:{fillColor:GREEN, fontSize:9},
+      alternateRowStyles:{fillColor:[240,250,245]},
+      columnStyles:{0:{cellWidth:78, fontStyle:'bold', textColor:[5,90,64]}, 1:{cellWidth:'auto'}}
+    });
+    y = doc.lastAutoTable.finalY + 8;
+  });
+  const pages = doc.getNumberOfPages();
+  for(let p = 1; p <= pages; p++){
+    doc.setPage(p); doc.setFontSize(8); doc.setTextColor(120,120,120);
+    doc.text('LPPM UIN Syekh Wasil Kediri', M, H-7);
+    doc.text(`Halaman ${p} / ${pages}`, W-M, H-7, {align:'right'});
+  }
+  doc.save(`Data-Monitoring-Evaluasi-Litapdimas-2026_${stamp()}.pdf`);
+});
 </script>
 </body>
 </html>
